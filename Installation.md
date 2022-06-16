@@ -67,6 +67,29 @@ Run `bash setup.sh` to configure Wochenende BASH environment variables (for curr
 
 Log out, and log back in to allow bash to read the environment variables (or source ~/.bashrc )
 
-## 10 Activate the conda environment before running the pipeline. `conda activate wochenende`
+## 10 Activate the conda environment before running the pipeline. 
 
-Optional: run the tests, see below.
+`conda activate wochenende`
+
+## 11 Install haybaler (subprogram for aggregating Wochenende outputs)
+
+Optional but recommended
+
+Go out of the Wochenende folder to install Haybaler
+
+```
+# first clone haybaler
+git clone https://github.com/MHH-RCUG/haybaler
+cd haybaler
+# Set up a dedicated environment for haybaler using mamba
+mamba env create -f env.haybaler.yml
+conda activate haybaler
+```
+
+## xx Install the conda environment for raspir 
+
+Optional
+
+Raspir is a more stringent metagenome evaluation program which can work on Wochenende's output bam files
+
+## Lastly Optional: run the tests, see below.
