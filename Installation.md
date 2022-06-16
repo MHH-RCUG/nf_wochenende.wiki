@@ -38,34 +38,35 @@ Test if a package can be found
 `samtools`
  
 
-## 5.
+## 5 Install ABRA (optional, just a jar download)
 
-
-
-
-
-
-Clone or download the repository to your local machine.
-git clone https://github.com/MHH-RCUG/wochenende.git OR wget https://github.com/MHH-RCUG/wochenende/archive/master.zip
-
-Create a conda environment for the pipeline. You should have first installed miniconda 64-bit Linux.
-cd wochenende
-conda env create -f env.wochenende.minimal.yml
-Install all the other tools.
+Install the ABRA realigner (you can skip this for now if you don't want to do genomic realignment, which is not useful for metagenomes)
 
 [ABRA2](https://github.com/mozack/abra2)
+
+## 6 Get a reference sequences
 Download a reference sequence from https://owncloud.gwdg.de/index.php/s/TpILOi3TluJZewg, or create your own.
 
-a) If you want to use bwa mem as aligner (recommended for short reads), you'll need to create an index of that fasta reference sequence as usual, eg. gunzip x.fa && bwa index x.fa x.fa &. Minimap2 works with fasta directly without this step.
+a) If you want to use bwa mem as aligner (recommended for short reads), you'll need to create an index of that fasta reference sequence as usual, eg. 
 
-Important! Edit the configuration section of config.yaml to set the paths to the tools, tmp directory and reference sequences. Use a code editor to avoid breaking the yaml format.
+`gunzip x.fa && bwa index x.fa x.fa &`. 
 
-Edit the paths to Wochenende and optionally haybaler in setup.sh
+Minimap2 works with fasta directly without this step.
 
-Run bash setup.sh to configure Wochenende BASH environment variables (for current user and server only)
+## 7 Edit paths to reference directories, adapters and tools in config.yaml
+
+Important! Edit the configuration section of `config.yaml` to set the paths to the tools, temp directory and reference sequences. Use a code editor to avoid breaking the yaml format.
+
+## 8 Edit paths in setup.sh
+
+Edit the paths to Wochenende (where you installed it on your system) and optionally haybaler in `setup.sh`
+
+Run `bash setup.sh` to configure Wochenende BASH environment variables (for current user and server only)
+
+## 9 Source your .bashrc, or logout and login
 
 Log out, and log back in to allow bash to read the environment variables (or source ~/.bashrc )
 
-Activate the conda environment before running the pipeline. conda activate wochenende
+## 10 Activate the conda environment before running the pipeline. `conda activate wochenende`
 
 Optional: run the tests, see below.
