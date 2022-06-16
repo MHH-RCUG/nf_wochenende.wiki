@@ -8,7 +8,7 @@
 
 If not already installed, install **miniconda** 64bit and **mamba** to speed things up. 
 
-Mamba should be as simple as `conda install mamba -n base -c conda-forge`
+Installing Mamba should be as simple as `conda install mamba -n base -c conda-forge`
 
 
 ## 2. Install Nextflow
