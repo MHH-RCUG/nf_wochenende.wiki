@@ -44,7 +44,8 @@ Install the ABRA realigner (you can skip this for now if you don't want to do ge
 
 [ABRA2](https://github.com/mozack/abra2)
 
-## 6 Get a reference sequences
+## 6 Get a reference sequence
+
 Download a reference sequence from https://owncloud.gwdg.de/index.php/s/TpILOi3TluJZewg, or create your own.
 
 a) If you want to use bwa mem as aligner (recommended for short reads), you'll need to create an index of that fasta reference sequence as usual, eg. 
