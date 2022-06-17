@@ -1,5 +1,9 @@
 Building a reference sequence based on an already existing one
-## New organisms
+## Get new genomes from the web
+Check for complete genomes in 1 contig, typically from this page: https://www.ncbi.nlm.nih.gov/genbank/
+
+
+## Add organisms from old reference sequences
 Get organisms from old reference sequences (e.g. Neisseria bacilliformis):
 
 ```
@@ -9,7 +13,6 @@ samtools faidx /path/to/old_reference_sequence.fa
 samtools faidx /path/to/old_reference_sequence.fa NZ_CP059571.1_Neisseria_bacilliformis_strain_DSM_23338_chromosome__complete_genome > 1.fa 
 ```
 
-
 Join all new organisms using cat:
 
 ```cat *.fa > x_neu.fa```
@@ -18,6 +21,8 @@ statistics - how many genome == Fasta headers exists?
 ``` 
 grep -c ">" *.fa
 ```
+
+
 ### Blacklister
 [Github Blacklister](https://github.com/colindaven/blacklister)
 ```
@@ -33,6 +38,8 @@ bash blacklister.sh
 # or run via SLURM
 srun -c 24 bash blacklister.sh
 ```
+
+
 ## remove organisms from the current reference sequence
 * copy the current sequence in a folder (.fa and .fai file)
 * remove row containing the organism from the .fai file
@@ -41,3 +48,35 @@ bash split_fasta_names_samtools.sh
 cd out/
 cat *.fa > ../new_name.fa
 ```
+
+## putting the reference together
+* join all .fa files containing parts of the reference using cat, e.g.:
+```
+srun cat /ngsssd1/rcug/refbuild2020/human_for_metagenomes.fa  \
+/ngsssd1/rcug/refbuild2020/bacteria_all_curated/2021_12/more_removed/all_bact.fa.masked.2021_12.fa \
+/ngsssd1/rcug/refbuild2020/bacteria_refseq/ncbi-genomes-2020-09-08/3_select_genomes/2021_09/blacklister/ilona_add_2021_09.fa.masked.fa \
+/ngsssd1/rcug/refbuild2020/fungi_all/2021_revise/fungi_2020_all.masked.revised.fa \
+/ngsssd1/rcug/refbuild2020/2021_12_human/rm_fungus/4_fungidb_selected_masked_revised/fungidb_selected_masked_revised_2021_12.fa \
+/ngsssd1/rcug/refbuild2020/archaea/all_archaea_cln_masked_1strainperspecies.fa \
+/ngsssd1/rcug/refbuild2020/virus/viruses_31_plus_cold_2021_08.fa \
+/ngsssd1/rcug/refbuild2020/2021_12_human/neu/bowtie/blacklister/6_neu.fasta.masked.fa \
+> 2021_12_human_bact_arch_fungi_vir.fa &
+```
+
+```
+# create FASTA index using samtools
+samtools faidx refence_sequence.fa
+```
+
+## create bwa index
+An index is required for bwa to be able to align against the sequence/index
+```
+bwa index.fa
+```
+
+
+## add to Wochenende
+* copy the new reference sequence to your other ones
+* add the reference sequence to the Wochenende `config.yaml`
+* and to `run_Wochenende_SLURM.sh`
+
