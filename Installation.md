@@ -40,7 +40,7 @@ Test if a package can be found
 
 ## 5 Install ABRA (optional, just a jar download)
 
-Install the ABRA realigner (you can skip this for now if you don't want to do genomic realignment, which is not useful for metagenomes)
+Install the ABRA realigner (you can skip this for now if you don't want to do genomic realignment, which is not useful for metagenomes unless you intend to look for SNPs)
 
 [ABRA2](https://github.com/mozack/abra2)
 
