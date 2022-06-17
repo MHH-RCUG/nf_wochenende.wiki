@@ -1,4 +1,5 @@
-Building a reference sequence based on an already existing one
+Building a metagenomic reference sequence based on an already existing one (or you can create your own one from scratch)
+
 ## Get new genomes from the web
 Check for complete genomes in 1 contig, typically from this page: https://www.ncbi.nlm.nih.gov/genbank/
 
@@ -15,12 +16,21 @@ samtools faidx /path/to/old_reference_sequence.fa NZ_CP059571.1_Neisseria_bacill
 
 Join all new organisms using cat:
 
-```cat *.fa > x_neu.fa```
+```cat *.fa > new_genomes.fa```
 
-statistics - how many genome == Fasta headers exists? 
+Statistics - how many genomes == Fasta headers exist?  Did the number give you what you expected ? Else there might be plasmids or fragmented chromosomes or contigs in the assembly.
 ``` 
+# count the chromosomes
 grep -c ">" *.fa
+
+# get a 
+samtools faidx x.fa
+less x.fa.fai
 ```
+
+## Contamination
+
+Contamination, ie. of genomes with human or other DNA, or of sample fastq read files with environmental DNA, is probably the biggest problem in metagenomics. We wrote a tool, Blacklist, which obscures (masks with Ns) questionable regions in a bacterial reference metagenome. Blacklister works by aligning contaminant sequences to the metagenome, then masking those potentially contaminant regions which received alignments with Ns, so no further metagenome reads are aligned there. This led to the removal of many questionable alignments to obscure taxa from our results sets across many lung metagenomes. 
 
 
 ### Blacklister
