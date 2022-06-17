@@ -72,9 +72,11 @@ Log out, and log back in to allow bash to read the environment variables (or sou
 
 `conda activate wochenende`
 
-## 11 Install haybaler (subprogram for aggregating Wochenende outputs)
+## 11 Install haybaler 
 
 Optional but recommended
+
+Haybaler is a great subprogram for aggregating Wochenende reporting outputs from multiple samples into one TSV per output type, so you can easily compare. Haybaler also generates heatmaps and figures based upon these outputs.
 
 Go out of the Wochenende folder to install Haybaler
 
@@ -93,4 +95,4 @@ Optional
 
 Raspir is a more stringent metagenome evaluation program which can work on Wochenende's output bam files
 
-## Lastly Optional: run the tests, see below.
+## Finally: Optional run the tests.
