@@ -1,4 +1,6 @@
-Building a metagenomic reference sequence based on an already existing one (or you can create your own one from scratch)
+# Building a metagenomic reference sequence based on an already existing one (or you can create your own one from scratch)
+
+We provide reference sequences - see the installation part of the wiki. You might want to adjust these, and we show you some tips and tricks for doing this on Linux on this page.
 
 ## Get new genomes from the web
 Check for complete genomes in 1 contig, typically from this page: https://www.ncbi.nlm.nih.gov/genbank/
