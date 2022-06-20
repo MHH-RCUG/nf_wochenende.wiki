@@ -13,11 +13,13 @@ If not already installed, install **miniconda** 64bit from [here](https://docs.c
 
 Installing Mamba should be as simple as `conda install mamba -n base -c conda-forge`
 
-## 3. Get the Wochenende software from Github (either download the zip or git clone)
+## 3. Get the Wochenende software from Github 
+
+Either use git clone:
 
 `git clone https://github.com/MHH-RCUG/nf_wochenende.git`
 
-or download
+or download the zip
 
 `wget https://github.com/MHH-RCUG/nf_wochenende/archive/refs/heads/main.zip`
 
