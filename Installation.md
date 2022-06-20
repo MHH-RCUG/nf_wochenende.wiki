@@ -40,6 +40,8 @@ Test if a package can be found
 
 ## 5 Install ABRA (optional, just a jar download)
 
+This step is suspended - not required - at present in 2022 for security reasons. ABRA2 still contains the rather nasty log4j security issue at the time of writing (12-2021 to 06-2022).
+
 Install the ABRA realigner (you can skip this for now if you don't want to do genomic realignment, which is not useful for metagenomes unless you intend to look for SNPs)
 
 [ABRA2](https://github.com/mozack/abra2)
