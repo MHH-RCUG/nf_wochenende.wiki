@@ -6,14 +6,12 @@
 
 ## 1. First steps
 
-If not already installed, install **miniconda** 64bit and **mamba** to speed things up. 
+If not already installed, install **miniconda** 64bit from [here](https://docs.conda.io/en/latest/miniconda.html)
+
+
+## 2. Install Mamba (much faster replacement for conda)
 
 Installing Mamba should be as simple as `conda install mamba -n base -c conda-forge`
-
-
-## 2. Install Nextflow
-
-Follow installation [at this link](https://www.nextflow.io/docs/latest/getstarted.html#installation)
 
 ## 3. Get the Wochenende software from Github (either download the zip or git clone)
 
