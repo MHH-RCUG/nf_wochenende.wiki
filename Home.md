@@ -2,13 +2,13 @@
 
 This wiki hosts documentation for the [Nextflow](https://www.nextflow.io/) Wochenende metagenome alignment analysis pipeline project.
 
-See the pages on the right for information on installing, running and interpreting results from Wochenende.
+See the pages on the **right** for information on installing, running and interpreting results from Wochenende.
 
 If you have any questions, find a bug, or want to make a suggestion please write an [issue](https://github.com/MHH-RCUG/nf_wochenende/issues).
 
-Colin Davenport
-
-Ilona Rosenboom
+* Colin Davenport
+* Ilona Rosenboom
+* Lisa Hollstein
 
 and all our contributors:
 
@@ -23,4 +23,4 @@ and all our contributors:
 * @mmpust - raspir, testing, reference sequences, discussion
 * @irosenboom - reference sequences, testing, bugfixes
 * @vangreuj - bugfixes, testing
-* @LisaHollstein - reference sequences, testing
+* @LisaHollstein - reference sequences, programming, testing, nf_wochenende implementation, testing
