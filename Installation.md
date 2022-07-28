@@ -59,21 +59,8 @@ Minimap2 works with fasta directly without this step.
 
 Important! Edit the configuration section of `config.yaml` to set the paths to the tools, temp directory and reference sequences. Use a code editor to avoid breaking the yaml format.
 
-## 8 Edit paths in setup.sh
 
-Edit the paths to Wochenende (where you installed it on your system) and optionally haybaler in `setup.sh`
-
-Run `bash setup.sh` to configure Wochenende BASH environment variables (for current user and server only)
-
-## 9 Source your .bashrc, or logout and login
-
-Log out, and log back in to allow bash to read the environment variables (or source ~/.bashrc )
-
-## 10 Activate the conda environment before running the pipeline. 
-
-`conda activate wochenende`
-
-## 11 Install haybaler 
+## 8 Install haybaler 
 
 Optional but recommended
 
@@ -90,7 +77,7 @@ mamba env create -f env.haybaler.yml
 conda activate haybaler
 ```
 
-## 12 - Optional: Install the conda environment for raspir 
+## 9 - Optional: Install the conda environment for raspir 
 
 Optional
 
