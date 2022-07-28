@@ -4,7 +4,7 @@
 * We recommend using [Bioconda](https://bioconda.github.io/) for installation of the tools used by our pipeline.
 * Expect to use at least 40-50 GB RAM per sample fastq being processed (mainly for bwa mem or minimap2 alignment)
 
-## 1. First steps
+## 1. First steps - install miniconda
 
 If not already installed, install **miniconda** 64bit from [here](https://docs.conda.io/en/latest/miniconda.html)
 
