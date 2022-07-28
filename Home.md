@@ -6,11 +6,12 @@ See the pages on the **right** for information on installing, running and interp
 
 If you have any questions, find a bug, or want to make a suggestion please write an [issue](https://github.com/MHH-RCUG/nf_wochenende/issues).
 
+Authors:
 * Colin Davenport
 * Ilona Rosenboom
 * Lisa Hollstein
 
-and all our contributors:
+and many thanks to all our contributors:
 
 * @B1T0 Original programmer, testing, evaluation, documentation
 * @colindaven Concept, programming, updates, integration, maintenance, evaluation, documentation
