@@ -1,28 +1,28 @@
 ## Wochenende output files
 
 Our pipeline includes flexible quality control, trimming, mapping, read filtering and normalization. The overall flow of information through the Wochenende pipeline including all modular steps and tools is illustrated in the following figure:
-![Wochenende_Fig1 drawio-1-min](https://user-images.githubusercontent.com/80674803/181294789-271244e8-c34c-493d-8894-b938d24a9179.png)
+<img src="https://user-images.githubusercontent.com/80674803/181294789-271244e8-c34c-493d-8894-b938d24a9179.png" width="800">
 
 The core Wochenende pipeline produces many output files:
 
 
 
-* .ndp. # Removal of non-unique reads with Perldup
-* .lc. # Removal of low-complexity sequences by Prinseq
-* .trm. # Trimming with Trimmomatic 
-* .trm.bam # Alignment: Initial, unsorted BAM. Can usually be deleted.
-* .unmapped. # get unmapped reads from BAM in fastq format, can be further analyzed
-* .s. # Sorted BAM output file
-* flagstat.txt # Information on number of QC-passed and -failed, duplicate and mapped reads  
+* `.ndp.` # Removal of non-unique reads with Perldup
+* `.lc.` # Removal of low-complexity sequences by Prinseq
+* `.trm.` # Trimming with Trimmomatic 
+* `.trm.bam` # Alignment: Initial, unsorted BAM. Can usually be deleted.
+* `.unmapped.fastq` # get unmapped reads from BAM in fastq format, can be further analyzed
+* `.s.` # Sorted BAM output file
+* `flagstat.txt` # Information on number of QC-passed and -failed, duplicate and mapped reads  
                                                                                                       
-* .ns. # PE files only, not sorted. Sorting follows the .fix step
-* .fix. # PE files only, fixed Paired End reads  
+* `.ns.` # PE files only, not sorted. Sorting follows the .fix step
+* `.fix.` # PE files only, fixed Paired End reads  
                                                                                               
-* .bam.txt # Samtools index stats - chromosome/species counts
-* .mm. # Mismatch filter applied as configured, keep only reads with x mismatches 
-* .dup. # Samtools mark duplicates, duplicates excluded
-* .mq20./.mq30. # Mapping quality cutoff, retain only MQ20/MQ30 reads
-* .calmd. # Samtools calmd, calculate MD tags on a BAM file (to enable easily viewing SNPs in some genome browsers like JBrowse).
+* `.bam.txt` # Samtools index stats - chromosome/species counts
+* `.mm.` # Mismatch filter applied as configured, keep only reads with x mismatches 
+* `.dup.` # Samtools mark duplicates, duplicates excluded
+* `.mq20.`/`.mq30.` # Mapping quality cutoff, retain only MQ20/MQ30 reads
+* `.calmd.` # Samtools calmd, calculate MD tags on a BAM file (to enable easily viewing SNPs in some genome browsers like JBrowse).
 
 ***
 
@@ -37,9 +37,9 @@ The reporting tool reports length, GC content of the sequence, read counts attri
 2. Integration: Our integration module Haybaler compiles the various samples into comprehensive tables per normalization statistic. The haybaler output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file.
 
 3. Visualization: Heatmaps and [heat trees](https://github.com/grunwaldlab/metacoder) are produced in R from the calculated abundance information.
-![bacteria_per_human_cell_haybaler csv filt heatmap csv_heatmap3_log2](https://user-images.githubusercontent.com/80674803/181448175-598da962-0372-4344-beb2-bbb9e19d8881.png)
+<img src="https://user-images.githubusercontent.com/80674803/181448175-598da962-0372-4344-beb2-bbb9e19d8881.png" width="800">
 
-![bacteria_per_human_cell_heattree csv_KGCF51_no_background_heattree](https://user-images.githubusercontent.com/80674803/181448240-c8d4300a-cd0b-46b4-8228-6e2972e83bc4.png)
+<img src="https://user-images.githubusercontent.com/80674803/181448240-c8d4300a-cd0b-46b4-8228-6e2972e83bc4.png" width="800">
 
 4. Plots: Genome coverage plots.
 Wochenende_plot creates one subdirectory per input file. These contain png images of taxa which are probabably (high score, largely based on consistent evenness of coverage and high mean coverage) or perhaps present (need manual review). Confident attributions to taxa depends strongly on the number of reads assigned to bacterial taxa (low in airway metagenomes, higher in for example stool samples).
