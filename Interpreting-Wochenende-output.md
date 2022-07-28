@@ -1,7 +1,7 @@
 ## Wochenende output files
 
 Our pipeline includes flexible quality control, trimming, mapping, read filtering and normalization. The overall flow of information through the Wochenende pipeline including all modular steps and tools is illustrated in the following figure:
-<img src="https://user-images.githubusercontent.com/80674803/181294789-271244e8-c34c-493d-8894-b938d24a9179.png" width="800">
+<img src="https://user-images.githubusercontent.com/80674803/181294789-271244e8-c34c-493d-8894-b938d24a9179.png" width="700">
 
 The core Wochenende pipeline produces many output files:
 
@@ -13,38 +13,42 @@ The core Wochenende pipeline produces many output files:
 * `.trm.bam` # Alignment: Initial, unsorted BAM. Can usually be deleted.
 * `.unmapped.fastq` # get unmapped reads from BAM in fastq format, can be further analyzed
 * `.s.` # Sorted BAM output file
-* `flagstat.txt` # Information on number of QC-passed and -failed, duplicate and mapped reads  
-                                                                                                      
-* `.ns.` # PE files only, not sorted. Sorting follows the .fix step
-* `.fix.` # PE files only, fixed Paired End reads  
-                                                                                              
-* `.bam.txt` # Samtools index stats - chromosome/species counts
-* `.mm.` # Mismatch filter applied as configured, keep only reads with x mismatches 
-* `.dup.` # Samtools mark duplicates, duplicates excluded
-* `.mq20.`/`.mq30.` # Mapping quality cutoff, retain only MQ20/MQ30 reads
-* `.calmd.` # Samtools calmd, calculate MD tags on a BAM file (to enable easily viewing SNPs in some genome browsers like JBrowse).
+* `flagstat.txt` # Information on number of QC-passed and -failed, duplicate and mapped reads                                                                                            
++ `.ns.` # PE files only, not sorted. Sorting follows the .fix step
++ `.fix.` # PE files only, fixed Paired End reads                                     
+- `.bam.txt` # Samtools index stats - chromosome/species counts
+- `.mm.` # Mismatch filter applied as configured, keep only reads with x mismatches 
+- `.dup.` # Samtools mark duplicates, duplicates excluded
+- `.mq20.`/`.mq30.` # Mapping quality cutoff, retain only MQ20/MQ30 reads
+- `.calmd.` # Samtools calmd, calculate MD tags on a BAM file (to enable easily viewing SNPs in some genome browsers like JBrowse).
 
 ***
 
 The core Wochenende pipeline is followed by optional normalization, integration and visualization steps (haybaler) as well as by three optional modules (raspir, growth rate and plots). 
-1. Normalization: Sequencing reads are normalized to the microbial length and million sequencing reads in the experiment.
+
+**1. Normalization:** Sequencing reads are normalized to the microbial length and million sequencing reads in the experiment.
 The reporting tool reports length, GC content of the sequence, read counts attributed to the species and various normalized read count parameters. Normalizations are for:
-* a) reads normalized to the idealized length of a bacterial chromosome (normalization to 1 million base pairs)
-* b) total reads in the sequencing library (normalization to 1 million reads)
-* c) the above two normalizations combined (RPMM, so Reads Per Million reads per Million base pairs)
-* d) (bacterial) reads per human cell (only works for metagenomes from human hosts. An estimate of absolute abundance).
+   - reads normalized to the idealized length of a bacterial chromosome (normalization to 1 million base pairs)
+   - total reads in the sequencing library (normalization to 1 million reads)
+   - the above two normalizations combined (RPMM, so Reads Per Million reads per Million base pairs)
+   - (bacterial) reads per human cell (only works for metagenomes from human hosts. An estimate of absolute abundance.)
 
-2. Integration: Our integration module Haybaler compiles the various samples into comprehensive tables per normalization statistic. The haybaler output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file.
+**2. Integration:** Our integration module Haybaler compiles the various samples into comprehensive tables per normalization statistic. The haybaler output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file.
 
-3. Visualization: Heatmaps and [heat trees](https://github.com/grunwaldlab/metacoder) are produced in R from the calculated abundance information.
-<img src="https://user-images.githubusercontent.com/80674803/181448175-598da962-0372-4344-beb2-bbb9e19d8881.png" width="800">
+**3. Visualization:** Heatmaps and [heat trees](https://github.com/grunwaldlab/metacoder) are produced in R from the calculated abundance information.
+<img src="https://user-images.githubusercontent.com/80674803/181448175-598da962-0372-4344-beb2-bbb9e19d8881.png" width="700">
 
-<img src="https://user-images.githubusercontent.com/80674803/181448240-c8d4300a-cd0b-46b4-8228-6e2972e83bc4.png" width="800">
+<img src="https://user-images.githubusercontent.com/80674803/181448240-c8d4300a-cd0b-46b4-8228-6e2972e83bc4.png" width="700">
 
-4. Plots: Genome coverage plots.
-Wochenende_plot creates one subdirectory per input file. These contain png images of taxa which are probabably (high score, largely based on consistent evenness of coverage and high mean coverage) or perhaps present (need manual review). Confident attributions to taxa depends strongly on the number of reads assigned to bacterial taxa (low in airway metagenomes, higher in for example stool samples).
+**4. Plots:** Genome coverage plots. Wochenende_plot creates one subdirectory per input file. These contain png images of taxa which are probabably (high score, largely based on consistent evenness of coverage and high mean coverage) or perhaps present (need manual review). Confident attributions to taxa depends strongly on the number of reads assigned to bacterial taxa (low in airway metagenomes, higher in for example stool samples).
 
-5. [Raspir](https://github.com/mmpust/raspir): Mathematical approach based on Fourier transforms and spectral comparisons to discern rare but present species from false positives (closely related) species. It works on BAM files created by Wochenende and creates another estimation of which species are present in the metagenomic reads.
+  
+<img src="https://user-images.githubusercontent.com/80674803/181492421-e5a874e7-5425-45dc-a785-4d42f14912f3.png" width="400">
+<img src="https://user-images.githubusercontent.com/80674803/181492817-85a7e1c2-cdfd-49c7-87e1-42c020a04c49.png" width="400">
+<img src="https://user-images.githubusercontent.com/80674803/181492576-77ded86e-863a-42b4-babe-524c2df18752.png" width="400">
+
+
+**5. [Raspir](https://github.com/mmpust/raspir):** Mathematical approach based on Fourier transforms and spectral comparisons to discern rare but present species from false positives (closely related) species. It works on BAM files created by Wochenende and creates another estimation of which species are present in the metagenomic reads.
 
 Species | r_value | p_value | stError | euclidean | distribution
 -- | -- | -- | -- | -- | --
@@ -62,7 +66,7 @@ NZ_CP046313.1_Gemella_sanguinis_strain_FDAARGOS_742 | 0.9204 | 0 | 0 | 0.035 | u
 1_CP020566_1_Veillonella_atypica_strain_OK5 | 0.8512 | 0 | 0 | 0.03 | uniform
 
 
-6. Growth rate:The tools in the subfolder growth_rate estimate the speed at which bacteria are growing. Possible values are no growth, slow, medium and fast. This is based on the observation by [Korem et al 2015](https://www.science.org/doi/abs/10.1126/science.aac4812), namely that the ratio of read copy number at the bacterial genomic origin (ori) to the read copy number at the terminus (ter) can be used to infer growing species in a microbiome. Growth rate is determined for bacteria which are attributed sufficient numbers of reads during the alignment process. Results are obtained in a csv format.
+**6. Growth rate:** The tools in the subfolder growth_rate estimate the speed at which bacteria are growing. Possible values are no growth, slow, medium and fast. This is based on the observation by [Korem et al 2015](https://www.science.org/doi/abs/10.1126/science.aac4812), namely that the ratio of read copy number at the bacterial genomic origin (ori) to the read copy number at the terminus (ter) can be used to infer growing species in a microbiome. Growth rate is determined for bacteria which are attributed sufficient numbers of reads during the alignment process. Results are obtained in a csv format.
 Error codes:
 
 Name | Growth_class | Growth_Rate | No_Reads | Initial_Bins | Used_Bins | Fit_Err | Error_Codes
@@ -79,5 +83,3 @@ NZ_CP046313.1_Gemella_sanguinis_strain_FDAARGOS_742 | no growth | 1.07 | 131906 
 1_FR720602_1_Streptococcus_oralis_Uo5 | failed | 1.25 | 31721 | 50 | 24 | 7.54 | [-3]
 1_CP024698_1_Fusobacterium_periodonticum_strain_KCOM_1283 | moderate | 1.46 | 29803 | 50 | 48 | 2.46 | []
 1_CP020566_1_Veillonella_atypica_strain_OK5 | failed | 3.06 | 24904 | 50 | 25 | 9.34 | [-5]
-
-
