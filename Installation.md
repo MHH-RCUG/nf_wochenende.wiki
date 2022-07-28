@@ -1,6 +1,6 @@
 # Installation
 
-* We only recommend using Wochenende on Linux 64 bit (typical on servers). We have not tested on Macs, though to our knowledge most servers aren't running Mac OS.
+* We only recommend using Wochenende on Linux 64 bit (typical on servers). We have not tested on Macs due to lack of hardware, though to our knowledge most servers aren't running Mac OS.
 * We recommend using [Bioconda](https://bioconda.github.io/) for installation of the tools used by our pipeline.
 * Expect to use at least 40-50 GB RAM per sample fastq being processed (mainly for bwa mem or minimap2 alignment)
 
