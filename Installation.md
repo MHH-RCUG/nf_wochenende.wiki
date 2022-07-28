@@ -38,19 +38,18 @@ Test if a package can be found
 `samtools`
  
 
-## 5 Install ABRA (optional, just a jar download)
 
-This step is **suspended** - not required - at present in 2022 for security reasons. ABRA2 still contains the rather nasty log4j security issue at the time of writing (12-2021 to 06-2022).
+## 5 Edit paths in nextflow.config
 
-Install the ABRA realigner (you can skip this for now if you don't want to do genomic realignment, which is not useful for metagenomes unless you intend to look for SNPs)
+Edit the paths to Wochenende (where you downloaded it on your system) and optionally haybaler in `nextflow.config`
 
-[ABRA2](https://github.com/mozack/abra2)
+
 
 ## 6 Get a reference sequence
 
 Download a reference sequence from our preferred site: https://drive.google.com/drive/folders/1q1btJCxtU15XXqfA-iCyNwgKgQq0SrG4?usp=sharing  or create your own.
 
-a) If you want to use bwa mem as aligner (recommended for short reads), you'll need to create an index of that fasta reference sequence as usual, eg. 
+a) If you want to use bwa mem as aligner (recommended for short reads), you'll need to create an index of that fasta reference sequence as usual, eg. where x is the name of the reference fasta.
 
 `gunzip x.fa && bwa index x.fa x.fa &`. 
 
@@ -91,10 +90,19 @@ mamba env create -f env.haybaler.yml
 conda activate haybaler
 ```
 
-## xx Install the conda environment for raspir 
+## 12 - Optional: Install the conda environment for raspir 
 
 Optional
 
 Raspir is a more stringent metagenome evaluation program which can work on Wochenende's output bam files
 
-## Finally: Optional run the tests.
+
+
+## x Install ABRA (optional, just a jar download)
+
+This step is **suspended** - not required - at present in 2022 for security reasons. ABRA2 still contains the rather nasty log4j security issue at the time of writing (12-2021 to 06-2022).
+
+Install the ABRA realigner (you can skip this for now if you don't want to do genomic realignment, which is not useful for metagenomes unless you intend to look for SNPs)
+
+[ABRA2](https://github.com/mozack/abra2)
+
