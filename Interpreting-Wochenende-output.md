@@ -9,7 +9,7 @@ The core Wochenende pipeline produces many output files:
 
 * `.ndp.` # Removal of non-unique reads with Perldup
 * `.lc.` # Removal of low-complexity sequences by Prinseq
-* `.trm.` # Trimming with Trimmomatic 
+* `.trm.` # Trimmed with Trimmomatic 
 * `.trm.bam` # Alignment: Initial, unsorted BAM. Can usually be deleted.
 * `.unmapped.fastq` # get unmapped reads from BAM in fastq format, can be further analyzed
 * `.s.` # Sorted BAM output file
@@ -17,9 +17,9 @@ The core Wochenende pipeline produces many output files:
 + `.ns.` # PE files only, not sorted. Sorting follows the .fix step
 + `.fix.` # PE files only, fixed Paired End reads                                     
 - `.bam.txt` # Samtools index stats - chromosome/species counts
-- `.mm.` # Mismatch filter applied as configured, keep only reads with x mismatches 
+- `.mm.` # Mismatch filter applied as configured, keep only reads with less than x mismatches 
 - `.dup.` # Samtools mark duplicates, duplicates excluded
-- `.mq20.`/`.mq30.` # Mapping quality cutoff, retain only MQ20/MQ30 reads
+- `.mq20.`/`.mq30.` # Mapping quality cutoff, retain only MQ20+/MQ30+ reads
 - `.calmd.` # Samtools calmd, calculate MD tags on a BAM file (to enable easily viewing SNPs in some genome browsers like JBrowse).
 
 ***
