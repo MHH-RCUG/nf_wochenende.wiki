@@ -41,7 +41,6 @@ The reporting tool reports length, GC content of the sequence, read counts attri
 <img src="https://user-images.githubusercontent.com/80674803/181448240-c8d4300a-cd0b-46b4-8228-6e2972e83bc4.png" width="700">
 
 **4. Plots:** Genome coverage plots. Wochenende_plot creates one subdirectory per input file. These contain png images of taxa which are probabably (high score, largely based on consistent evenness of coverage and high mean coverage) or perhaps present (need manual review). Confident attributions to taxa depends strongly on the number of reads assigned to bacterial taxa (low in airway metagenomes, higher in for example stool samples).
-![1_CP000767_2_Campylobacter_curvus_525_92__BAC_0](https://user-images.githubusercontent.com/80674803/181746329-fbc10d02-b9c9-4017-b378-83fac563dbb7.png)
 
   
 <img src="https://user-images.githubusercontent.com/80674803/181746240-85595c6d-83a1-4073-a3c0-32480ad2520b.png" width="400">
