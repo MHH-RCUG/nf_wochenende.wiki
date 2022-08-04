@@ -60,11 +60,13 @@ Minimap2 works with fasta directly without this step.
 Important! Edit the configuration section of `config.yaml` to set the paths to the tools, temp directory and reference sequences. Use a code editor to avoid breaking the yaml format.
 
 
-## 8 Install haybaler 
+## 8 Install haybaler and raspir
 
-Optional but recommended
+Optional but recommended. Haybaler and raspir
 
 Haybaler is a great subprogram for aggregating Wochenende reporting outputs from multiple samples into one TSV per output type, so you can easily compare. Haybaler also generates heatmaps and figures based upon these outputs.
+
+
 
 Go out of the Wochenende folder to install Haybaler
 
@@ -77,12 +79,13 @@ mamba env create -f env.haybaler.yml
 conda activate haybaler
 ```
 
-## 9 - Optional: Install the conda environment for raspir 
 
-Optional
+## 9 Prepare an R server if available for visualizing Haybaler output (optional)
 
-Raspir is a more stringent metagenome evaluation program which can work on Wochenende's output bam files
+This optional step needs a server running R with heatmap and metacoder packages installed. This is only for automated visualization, so if you prefer to do your own visualization or don't have an R server in your cluster you can skip this step. 
 
+See install instructions at 
+https://github.com/MHH-RCUG/haybaler/tree/dev#installing-r-packages-for-heatmaps-and-heat-trees-eg-in-rstudio
 
 
 ## x Install ABRA (optional, just a jar download)
