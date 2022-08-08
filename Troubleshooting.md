@@ -1,4 +1,3 @@
-
 ## Problems with setup or installation
 
 Please leave us an issue and we will try to help out.
@@ -20,6 +19,28 @@ Please leave us an issue and we will try to help out.
 If you want to use your own reference sequence or add to our offerings, follow the guide on this Wiki at https://github.com/MHH-RCUG/nf_wochenende/wiki/Building-a-reference-sequence for best results. Contact us via issue if problems persist.
 Our references have been optimised for human lung samples from diseased and healthy patients, but have been useful for freshwater sampling, mouse guts, contaminated mouse filter paper samples, and more. 
 
-## Finally - reliablity of metagenomics tools
+## No output for growth rate
+
+* Considerable numbers of reads are required for good growth rate analysis.
+* In practice, this typically means you need a short read metagenome with >500 reads per sample, with more leading to better results
+* This limits growth rate analysis to highly covered metagenomes, with only the more dominant species getting a growth rate estimate.
+
+## No output for plots
+
+* Plots might have considered the data too sparse to produce a results.
+* Likely the number of reads was too low.
+* Plots has mostly been tested on short read metagenomes, but should work fine for long reads.
+* Leave us an issue if trouble persists.
+
+## No output for Haybaler integration tool
+
+* Haybaler only works with 2+ samples
+* We can't do data integration and prepare data for plots from just one sample :-)
+
+## Are you having difficulty producing heatmaps or lack an R server in your cluster ?
+* Take the outputs from Haybaler, load into your favourite tool ( R, Python, others), and create some visualizations manually
+* R code examples are available in our [Haybaler](https://github.com/MHH-RCUG/haybaler/blob/main/create_heatmap.R) repository on github. 
+
+## Finally - reliability of metagenomics tools
 
 We always recommend using **multiple independent tools and methods** (and coverage profiles!) of putatively located bacteria before considering the results to be true. Mock communities are useful (also with public data) to test a tool before applying it.
