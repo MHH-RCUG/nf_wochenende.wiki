@@ -1,5 +1,5 @@
 
-## Setup problems
+## Problems with setup or installation
 
 Please leave us an issue and we will try to help out.
 
@@ -17,4 +17,9 @@ Please leave us an issue and we will try to help out.
 
 ## Reference problems
 
-If you want to use your own reference sequence, follow the guide on this Wiki at https://github.com/MHH-RCUG/nf_wochenende/wiki/Building-a-reference-sequence for best results. Contact us via issue if problems persist.
+If you want to use your own reference sequence or add to our offerings, follow the guide on this Wiki at https://github.com/MHH-RCUG/nf_wochenende/wiki/Building-a-reference-sequence for best results. Contact us via issue if problems persist.
+Our references have been optimised for human lung samples from diseased and healthy patients, but have been useful for freshwater sampling, mouse guts, contaminated mouse filter paper samples, and more. 
+
+## Finally - reliablity of metagenomics tools
+
+We always recommend using **multiple independent tools and methods** (and coverage profiles!) of putatively located bacteria before considering the results to be true. Mock communities are useful (also with public data) to test a tool before applying it.
