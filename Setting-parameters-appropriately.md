@@ -8,7 +8,7 @@ Wochenende can analyze **long** reads and **short** reads against many different
 
 `Short reads` - good to very poor mapping quality depending on repetitiveness of genomic region, 0-1% error rate (mainly SNPs), widely divergent read lengths from 100 bp to 1 million bp + reads
 
-## Parameters which most strongly affect results
+# Parameters which most strongly affect results
 
 ### Mapping quality: try checking your results with and without mapping quality (eg MQ30) filter. 
 * To increase specificity (resulting bacteria are really in the sample) use a MQ filter. 
