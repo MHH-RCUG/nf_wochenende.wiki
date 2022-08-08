@@ -17,4 +17,4 @@ Please leave us an issue and we will try to help out.
 
 ## Reference problems
 
-If you want to use your own reference sequence, follow the guide on this Wiki for best results. Contact us via issue if problems persist.
+If you want to use your own reference sequence, follow the guide on this Wiki at https://github.com/MHH-RCUG/nf_wochenende/wiki/Building-a-reference-sequence for best results. Contact us via issue if problems persist.
