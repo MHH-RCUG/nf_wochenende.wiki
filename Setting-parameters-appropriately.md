@@ -8,6 +8,8 @@ Wochenende can analyze **long** reads and **short** reads against many different
 
 `Short reads` - good to very poor mapping quality depending on repetitiveness of genomic region, 0-1% error rate (mainly SNPs), widely divergent read lengths from 100 bp to 1 million bp + reads
 
+Wochenende has been extensively tested on short reads, but not so much on long reads.
+
 # Parameters which most strongly affect results
 
 ### Mapping quality: try checking your results with and without mapping quality (eg MQ30) filter. 
@@ -21,7 +23,7 @@ Wochenende can analyze **long** reads and **short** reads against many different
 * The optimal number of mismatches to filter out is (obviously) different for long and short reads. 
 * Try playing with this parameter if too many reads are being filtered out. 
 * 3-5 might be appropriate for short reads, 
-* 250-500 for long reads (depending on your library)
+* 5000-10000 for long reads (depending on your library - please test these settings to avoid excluding reads)
 
 ### Read mapping tool
 * Use minimap2long for long reads
