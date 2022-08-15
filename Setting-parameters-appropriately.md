@@ -24,6 +24,7 @@ Wochenende has been extensively tested on short reads, but not so much on long r
 * Try playing with this parameter if too many reads are being filtered out. 
 * 3-5 might be appropriate for short reads, 
 * 5000-10000 for long reads (depending on your library - please test these settings to avoid excluding reads)
+* Both long and short reads are sensitive to this parameter.
 
 ### Read mapping tool
 * Use minimap2long for long reads
@@ -33,4 +34,5 @@ Wochenende has been extensively tested on short reads, but not so much on long r
 * We advise removing PCR duplicates for all counting applications, such as in metagenomics
 * Removing duplicates is advisable for many genomics applications as well.
 * If not set to remove, stacks of identical reads at identical genomic positions arising from PCR errors are counted separately. This leads to false positive species identifications.
+* Long reads are unlikely to have many duplicates, so are insensitive to this parameter.
 
