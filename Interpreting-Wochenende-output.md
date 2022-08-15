@@ -14,7 +14,7 @@ The core Wochenende pipeline produces many output files:
 * `.unmapped.fastq` # get unmapped reads from BAM in fastq format, can be further analyzed
 * `.s.` # Sorted BAM output file
 * `flagstat.txt` # Information on number of QC-passed and -failed, duplicate and mapped reads                                                                                            
-+ `.ns.` # PE files only, not sorted. Sorting follows the .fix step
++ `.ns.` # Paired end (PE) files only, not sorted. Sorting follows the .fix step
 + `.fix.` # PE files only, fixed Paired End reads                                     
 - `.bam.txt` # Samtools index stats - chromosome/species counts
 - `.mm.` # Mismatch filter applied as configured, keep only reads with less than x mismatches 
