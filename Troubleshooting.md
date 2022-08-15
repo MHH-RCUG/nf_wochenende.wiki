@@ -2,6 +2,11 @@
 
 Please leave us an issue and we will try to help out.
 
+## No reads found
+
+* Check your reads contain `_R1.fastq` and `_R2.fastq` in the read name.
+* Reads cannot be gzipped at present (for the read quality filtering tool `prinseq`)
+
 
 ## If you get missing or 0 sized empty bams in output of wochenende
 
@@ -23,7 +28,7 @@ Our references have been optimised for human lung samples from diseased and heal
 
 * Considerable numbers of reads are required for good growth rate analysis.
 * In practice, this typically means you need a short read metagenome with >500 reads per sample, with more leading to better results
-* This limits growth rate analysis to highly covered metagenomes, with only the more dominant species getting a growth rate estimate.
+* This limits growth rate analysis to highly covered metagenomes, with only the more common species getting a growth rate estimate.
 
 ## No output for plots
 
