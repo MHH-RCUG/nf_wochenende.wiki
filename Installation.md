@@ -65,7 +65,7 @@ Important! Edit the configuration section of `config.yaml` to set the paths to t
 Optional but recommended. Haybaler and raspir
 
 Haybaler is a great subprogram for aggregating Wochenende reporting outputs from multiple samples into one TSV per output type, so you can easily compare. Haybaler also generates heatmaps and figures based upon these outputs.
-
+Raspir, a clever mathematical approach for finding species which are present based on their read distributions, (https://github.com/mmpust/raspir) is supplied with Wochenende in a subfolder, and uses the same conda environmen as Haybaler. Therefore no extra installation is required beyond this step.
 
 
 Go out of the Wochenende folder to install Haybaler
