@@ -4,6 +4,13 @@
 
 ### 2 Get one of more fastq files in the current directory to analyze
 * Get a small read fastq file as input (present in the repo for testing)
+* At present, Wochenende needs uncompressed fastq files with sample names like `sputum_R1.fastq` and `sputum_R2.fastq` to run correctly. So please rename your files.
+
+`gunzip *.fastq.gz`
+`rename 's/_001//g' *.fastq`
+
+Now check your files look like `sample_some_stuff_R1.fastq`
+
 
 ### 3 Edit the parameters you'd like to use in the start_nf.sh file (or use the defaults)
 * Edit `start_nf.sh`
