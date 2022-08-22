@@ -27,13 +27,13 @@ The core Wochenende pipeline produces many output files:
 The core Wochenende pipeline is followed by optional normalization, integration and visualization steps (haybaler) as well as by three optional modules (raspir, growth rate and plots). 
 
 **1. Normalization:** Sequencing reads are normalized to the microbial length and million sequencing reads in the experiment.
-The reporting tool reports length, GC content of the sequence, read counts attributed to the species and various normalized read count parameters. Normalizations are for:
-   - reads normalized to the idealized length of a bacterial chromosome (normalization to 1 million base pairs)
-   - total reads in the sequencing library (normalization to 1 million reads)
-   - the above two normalizations combined (RPMM, so Reads Per Million reads per Million base pairs)
-   - (bacterial) reads per human cell (only works for metagenomes from human hosts. An estimate of absolute abundance.)
+The `reporting` tool reports `chromosome length`, `GC` content of the sequence, `raw counts` of reads attributed to the species and various `normalized` read count parameters. `Normalizations` are for:
+   - reads normalized to the idealized length of a bacterial chromosome (`normalization to 1 million reference base pairs`)
+   - total reads in the sequencing library (`normalization to 1 million reads`)
+   - the above two normalizations combined (`RPMM, so Reads Per Million reads per Million base pairs`)
+   - (bacterial) `reads per human cell` (only works for metagenomes from human hosts. An estimate of absolute abundance.)
 
-**2. Integration:** Our integration module Haybaler compiles the various samples into comprehensive tables per normalization statistic. The haybaler output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file.
+**2. Integration:** Our integration module `Haybaler` compiles the various samples into comprehensive tables per normalization statistic. The `haybaler` output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file. You can easily compute your own graphs or perform analyses using R, python, or your favourite graphing tool using the haybaler outputs, where all samples are present.
 
 **3. Visualization:** Heatmaps and [heat trees](https://github.com/grunwaldlab/metacoder) are produced in R from the calculated abundance information.
 <img src="https://user-images.githubusercontent.com/80674803/181448175-598da962-0372-4344-beb2-bbb9e19d8881.png" width="700">
@@ -48,7 +48,7 @@ The reporting tool reports length, GC content of the sequence, read counts attri
 <img src="https://user-images.githubusercontent.com/80674803/181746329-fbc10d02-b9c9-4017-b378-83fac563dbb7.png" width="400">
 
 
-**5. [Raspir](https://github.com/mmpust/raspir):** Mathematical approach based on Fourier transforms and spectral comparisons to discern rare but present species from false positives (closely related) species. It works on BAM files created by Wochenende and creates another estimation of which species are present in the metagenomic reads.
+**5. [Raspir](https://github.com/mmpust/raspir):** Mathematical approach based on Fourier transforms and spectral comparisons to discern rare but present species from false positives (closely related) species. It works on BAM files created by Wochenende and creates another (more conservative) estimation of which species are present in the metagenomic reads. All bacteria found in the raspir output are considered to be in the metagenome, so you don't need to further filter these data. In other words, bacteria that are not considered present are not output.
 
 Species | r_value | p_value | stError | euclidean | distribution
 -- | -- | -- | -- | -- | --
@@ -67,8 +67,16 @@ NZ_CP046313.1_Gemella_sanguinis_strain_FDAARGOS_742 | 0.9204 | 0 | 0 | 0.035 | u
 
 
 **6. Growth rate:** The tools in the subfolder growth_rate estimate the speed at which bacteria are growing. Possible values are no growth, slow, medium and fast. This is based on the observation by [Korem et al 2015](https://www.science.org/doi/abs/10.1126/science.aac4812), namely that the ratio of read copy number at the bacterial genomic origin (ori) to the read copy number at the terminus (ter) can be used to infer growing species in a microbiome. Growth rate is determined for bacteria which are attributed sufficient numbers of reads during the alignment process. Results are obtained in a csv format.
-Error codes:
 
+```
+`Error codes explanation:`
+`[] : no error`
+`-1 : insufficient median coverage`
+`-2 : not enough reads left after filtering`
+`-3 : not enough bins left after filtering`
+`-4 : growth rate way too high, probably corrupt fitting`
+-5 : fit error too large
+```
 Name | Growth_class | Growth_Rate | No_Reads | Initial_Bins | Used_Bins | Fit_Err | Error_Codes
 -- | -- | -- | -- | -- | -- | -- | --
 1_AP011540_1_Rothia_mucilaginosa_DY_18 | moderate | 1.42 | 895141 | 50 | 48 | 2.11 | []
