@@ -69,12 +69,12 @@ NZ_CP046313.1_Gemella_sanguinis_strain_FDAARGOS_742 | 0.9204 | 0 | 0 | 0.035 | u
 **6. Growth rate:** The tools in the subfolder growth_rate estimate the speed at which bacteria are growing. Possible values are no growth, slow, medium and fast. This is based on the observation by [Korem et al 2015](https://www.science.org/doi/abs/10.1126/science.aac4812), namely that the ratio of read copy number at the bacterial genomic origin (ori) to the read copy number at the terminus (ter) can be used to infer growing species in a microbiome. Growth rate is determined for bacteria which are attributed sufficient numbers of reads during the alignment process. Results are obtained in a csv format.
 
 ```
-`Error codes explanation:`
-`[] : no error`
-`-1 : insufficient median coverage`
-`-2 : not enough reads left after filtering`
-`-3 : not enough bins left after filtering`
-`-4 : growth rate way too high, probably corrupt fitting`
+Error codes explanation:
+[] : no error
+-1 : insufficient median coverage
+-2 : not enough reads left after filtering
+-3 : not enough bins left after filtering
+-4 : growth rate way too high, probably corrupt fitting
 -5 : fit error too large
 ```
 Name | Growth_class | Growth_Rate | No_Reads | Initial_Bins | Used_Bins | Fit_Err | Error_Codes
