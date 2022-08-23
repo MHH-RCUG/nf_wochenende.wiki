@@ -31,6 +31,10 @@ nano runbatch_heatmaps.sh
 ```
 # now try again 
 bash runbatch_heatmaps.sh
+
+# activate the haybaler conda environment for the last two steps
+conda activate haybaler
+bash run_haybaler_tax.sh
 bash runbatch_heattrees.sh
 ```
 
