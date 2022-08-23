@@ -2,7 +2,7 @@
 
 * Nextflow is not required for this step
 * Haybaler requires an R installation
-* If you don't have an R server in your cluster (quite common), you'll have to copy the haybaler_output directory to your R machine, and run the plotting manually. 
+* If you don't have an R server in your cluster (quite common), you'll have to copy the `haybaler_output` directory to your R machine, and run the heatmaps and heattrees scripts manually. 
 * It's generally ok, providing, a) you've installed the haybaler dependencies correctly  and b) you have R (and Rscript) installed system wide
 
 ```
