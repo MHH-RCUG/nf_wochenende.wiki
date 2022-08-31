@@ -45,3 +45,5 @@ Having problems ? Please write us an issue in this repository.
 Output is in the directories
 * top_200_taxa
 * top_50_taxa
+
+* heattree_plots
