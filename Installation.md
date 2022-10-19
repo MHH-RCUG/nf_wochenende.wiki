@@ -3,6 +3,7 @@
 * We only recommend using Wochenende on Linux 64 bit (typical on servers). We have not tested on Macs due to lack of hardware, though to our knowledge most servers aren't running Mac OS.
 * We recommend using [Bioconda](https://bioconda.github.io/) for installation of the tools used by our pipeline.
 * Expect to use at least 40-50 GB RAM per sample fastq being processed (mainly for bwa mem or minimap2 alignment)
+* We have used the tool on SLURM and LSF clusters using Ubuntu 18.04 and 20.04.
 
 ## 1. First steps - install miniconda
 
