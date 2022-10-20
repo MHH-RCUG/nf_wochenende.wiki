@@ -13,6 +13,7 @@ The core Wochenende pipeline produces many output files:
 * `.trm.bam` # Alignment: Initial, unsorted BAM. Can usually be deleted.
 * `.unmapped.fastq` # get unmapped reads from BAM in fastq format, can be further analyzed
 * `.s.` # Sorted BAM output file
+* `.nosec.` # No secondary alignments, i.e secondary alignments from minimap2 have been removed from the bam file
 * `flagstat.txt` # Information on number of QC-passed and -failed, duplicate and mapped reads                                                                                            
 + `.ns.` # Paired end (PE) files only, not sorted. Sorting follows the .fix step
 + `.fix.` # PE files only, fixed Paired End reads                                     
