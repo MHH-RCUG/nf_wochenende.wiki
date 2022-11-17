@@ -26,7 +26,7 @@ Please leave us an issue and we will try to help out.
 * Error messages are nicely logged but often somewhat hidden
 * Go into the relevant folder in the work (you might need to search a bit)
 * Eg `cd work/eb/08aa52a2e36d9491acf9cf9ee6ec1f`
-* Check all the .command.* files, like `.command.err` `.command.log` `.command.out`  etc
+* Check all the `.command.*` files, like `.command.err` `.command.log` `.command.out`  etc
 * You can even re-run the stage from the work directory and check the command there (if the environment is correct, eg you are using the `wochenende` conda environment
 * To re-run type `bash .command.sh` in the work folder, eg for me `work/eb/08aa52a2e36d9491acf9cf9ee6ec1f`
 * Output and error messages should then be generated live
