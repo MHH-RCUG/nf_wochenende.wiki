@@ -19,6 +19,19 @@ Please leave us an issue and we will try to help out.
 * Check your `config.yml` that the locations to these tools are correct.
 * Also check the aligner `bwa` is accessible within the wochenende conda environment. Type `conda activate wochenende && bwa`
 
+
+## How to find error messages when pipeline stages fail
+
+* This is also covered in the above point
+* Error messages are nicely logged but often somewhat hidden
+* Go into the relevant folder in the work (you might need to search a bit)
+* Eg `cd work/eb/08aa52a2e36d9491acf9cf9ee6ec1f`
+* Check all the .command.* files, like `.command.err` `.command.log` `.command.out`  etc
+* You can even re-run the stage from the work directory and check the command there (if the environment is correct, eg you are using the `wochenende` conda environment
+* To re-run type `bash .command.sh` in the work folder, eg for me `work/eb/08aa52a2e36d9491acf9cf9ee6ec1f`
+* Output and error messages should then be generated live
+
+
 ## Reference problems
 
 If you want to use your own reference sequence or add to our offerings, follow the guide on this Wiki at https://github.com/MHH-RCUG/nf_wochenende/wiki/Building-a-reference-sequence for best results. Contact us via issue if problems persist.
