@@ -37,6 +37,12 @@ Please leave us an issue and we will try to help out.
 If you want to use your own reference sequence or add to our offerings, follow the guide on this Wiki at https://github.com/MHH-RCUG/nf_wochenende/wiki/Building-a-reference-sequence for best results. Contact us via issue if problems persist.
 Our references have been optimised for human lung samples from diseased and healthy patients, but have been useful for freshwater sampling, mouse guts, contaminated mouse filter paper samples, and more. 
 
+## bwa mem with paired end (PE) reads
+
+We have mostly tested nf_wochenende on SE reads. For PE reads, we noticed bwa mem outputs very poor alignments by default, eg or 19 bp in one read pair, and 40 or so bases of the second. The rest of the reads are soft-clipped (see https://github.com/MHH-RCUG/nf_wochenende/issues/88 for details).
+
+Therefore, we strongly recommend minimap2short and not bwa mem for PE reads. bwa mem PE will terminate with an error (from Nov 2022 onwards).
+
 ## No output for growth rate
 
 * Considerable numbers of reads are required for good growth rate analysis.
