@@ -39,7 +39,7 @@ Our references have been optimised for human lung samples from diseased and heal
 
 ## bwa mem with paired end (PE) reads
 
-We have mostly tested nf_wochenende on SE reads. For PE reads, we noticed bwa mem outputs very poor alignments by default, eg or 19 bp in one read pair, and 40 or so bases of the second. The rest of the reads are soft-clipped (see https://github.com/MHH-RCUG/nf_wochenende/issues/88 for details).
+We have mostly tested nf_wochenende on SE reads. For PE reads, we noticed the aligner **bwa mem** outputs very poor alignments by default, eg only 19 bp are aligned in one of the paired reads, while just 40 or so bases are aligned from the second. The rest of the reads are soft-clipped (see https://github.com/MHH-RCUG/nf_wochenende/issues/88 for details). This is actually worse than just aligning one single ended read. We have put some effort into increasing alignment thresholds but results are still very unsatisfactory.
 
 Therefore, we strongly recommend minimap2short and not bwa mem for PE reads. bwa mem PE will terminate with an error (from Nov 2022 onwards).
 
