@@ -67,14 +67,20 @@ This normalization is best described at length in our preprint at https://www.bi
 
 
 
-**2. Integration:** Our integration module `Haybaler` compiles the various samples into comprehensive tables per normalization statistic. The `haybaler` output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file. You can easily compute your own graphs or perform analyses using R, python, or your favourite graphing tool using the haybaler outputs, where all samples are present.
+## 2. Integration:
 
-**3. Visualization:** Heatmaps and [heat trees](https://github.com/grunwaldlab/metacoder) are produced in R from the calculated abundance information.
+Our integration module `Haybaler` compiles the various samples into comprehensive tables per normalization statistic. The `haybaler` output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file. You can easily compute your own graphs or perform analyses using R, python, or your favourite graphing tool using the haybaler outputs, where all samples are present.
+
+## 3. Visualization: 
+
+Heatmaps and [heat trees](https://github.com/grunwaldlab/metacoder) are produced in R from the calculated abundance information.
 <img src="https://user-images.githubusercontent.com/80674803/181448175-598da962-0372-4344-beb2-bbb9e19d8881.png" width="700">
 
 <img src="https://user-images.githubusercontent.com/80674803/181448240-c8d4300a-cd0b-46b4-8228-6e2972e83bc4.png" width="700">
 
-**4. Plots:** Genome coverage plots. Wochenende_plot creates one subdirectory per input file. These contain png images of taxa which are probabably (high score, largely based on consistent evenness of coverage and high mean coverage) or perhaps present (need manual review). Confident attributions to taxa depends strongly on the number of reads assigned to bacterial taxa (low in airway metagenomes, higher in for example stool samples).
+## 4. Plots:
+
+Genome coverage plots. Wochenende_plot creates one subdirectory per input file. These contain png images of taxa which are probabably (high score, largely based on consistent evenness of coverage and high mean coverage) or perhaps present (need manual review). Confident attributions to taxa depends strongly on the number of reads assigned to bacterial taxa (low in airway metagenomes, higher in for example stool samples).
 
   
 <img src="https://user-images.githubusercontent.com/80674803/181746240-85595c6d-83a1-4073-a3c0-32480ad2520b.png" width="400">
@@ -82,7 +88,9 @@ This normalization is best described at length in our preprint at https://www.bi
 <img src="https://user-images.githubusercontent.com/80674803/181746329-fbc10d02-b9c9-4017-b378-83fac563dbb7.png" width="400">
 
 
-**5. [Raspir](https://github.com/mmpust/raspir):** Mathematical approach based on Fourier transforms and spectral comparisons to discern rare but present species from false positives (closely related) species. It works on BAM files created by Wochenende and creates another (more conservative) estimation of which species are present in the metagenomic reads. All bacteria found in the raspir output are considered to be in the metagenome, so you don't need to further filter these data. In other words, bacteria that are not considered present are not output.
+## 5. [Raspir](https://github.com/mmpust/raspir):
+
+ Mathematical approach based on Fourier transforms and spectral comparisons to discern rare but present species from false positives (closely related) species. It works on BAM files created by Wochenende and creates another (more conservative) estimation of which species are present in the metagenomic reads. All bacteria found in the raspir output are considered to be in the metagenome, so you don't need to further filter these data. In other words, bacteria that are not considered present are not output.
 
 Species | r_value | p_value | stError | euclidean | distribution
 -- | -- | -- | -- | -- | --
@@ -100,7 +108,9 @@ NZ_CP046313.1_Gemella_sanguinis_strain_FDAARGOS_742 | 0.9204 | 0 | 0 | 0.035 | u
 1_CP020566_1_Veillonella_atypica_strain_OK5 | 0.8512 | 0 | 0 | 0.03 | uniform
 
 
-**6. Growth rate:** The tools in the subfolder growth_rate estimate the speed at which bacteria are growing. Possible values are no growth, slow, medium and fast. This is based on the observation by [Korem et al 2015](https://www.science.org/doi/abs/10.1126/science.aac4812), namely that the ratio of read copy number at the bacterial genomic origin (ori) to the read copy number at the terminus (ter) can be used to infer growing species in a microbiome. Growth rate is determined for bacteria which are attributed sufficient numbers of reads during the alignment process. Results are obtained in a csv format.
+## 6. Growth rate
+
+ The tools in the subfolder growth_rate `estimate the speed at which bacteria are growing`. Possible values are `no growth`, `slow`, `medium` and `fast`. This is based on the observation by [Korem et al 2015](https://www.science.org/doi/abs/10.1126/science.aac4812), namely that the ratio of read copy number at the bacterial genomic origin (ori) to the read copy number at the terminus (ter) can be used to infer growing species in a microbiome. Growth rate is determined for bacteria which are attributed sufficient numbers of reads during the alignment process. Results are obtained in a csv format.
 
 ```
 Error codes explanation:
