@@ -40,13 +40,24 @@ The `reporting` tool reports `chromosome length`, `GC` content of the sequence, 
 
 As an example for normalization for `case 1` (chromosome length normalization), we expect more reads to be sampled from bacteria with larger genomes, and genome sizes can vary widely, from roughly `1 Mbp` to `12 Mbp` or more (average roughly 2.5 Mbp). So if there are 600 reads mapped to a genome of 6 Mbp (we need to divide by 6) in size, then `the normalized reads per 1 million base pairs will be 600 / 6 = 100`.
 
+Code for this function is here: https://github.com/MHH-RCUG/nf_wochenende/blob/d23803a06366861e5a7a259cff12a89db8630e74/reporting/basic_reporting.py#L210
+
 ### Normalization case 2 - library size normalization
 
 For `case 2` or library normalization, if we sequence more reads, than we expect to find more reads from each bacterium. Each of our samples will naturally have differing numbers of total reads due to sample or sequencer output variability. Therefore we normalize to a situation where we expect just 1m reads per sequencing library. If we have two samples, each with 1000 normalized reads of the bacterium E. coli, but library 1 has 4m reads sequenced and library 2 8m reads, then we need to correct for this. Normalized E. coli reads in `library 1 are thus 1000 * (1m / 4m) = 250`, whereas library 2 E. coli normalized reads are then `1000 * (1m / 8m) = 125`.   
 
+Code: https://github.com/MHH-RCUG/nf_wochenende/blob/d23803a06366861e5a7a259cff12a89db8630e74/reporting/basic_reporting.py#L215
+
 ### Normalization case 3 - RPMM normalization which combines chromosome length and library size normalization
 
-`RPMM, so Reads Per Million reads per Million base pairs` is the combination of the above two normalizations, so for chromosome length and library size. It is important to note that `RPMM` is a `relative normalization`, whereas the fourth normalization option, `bacteria per human cell`, is an estimate of an `absolute normalization`.
+`RPMM, so Reads Per Million reads per Million base pairs` is the combination by multiplication of the above two normalizations, so for chromosome length and library size. It is important to note that `RPMM` is a `relative normalization`, whereas the fourth normalization option, `bacteria per human cell`, is an estimate of an `absolute normalization`.
+
+`RPMM = read_count / (chromosome_length_normalization) * ( library_size_normalization)`
+
+Or more precisely:
+`RPMM = read_count / (chromosome_length / 1000000) * ( sum of read_counts / 1000000 )`
+
+Code: https://github.com/MHH-RCUG/nf_wochenende/blob/d23803a06366861e5a7a259cff12a89db8630e74/reporting/basic_reporting.py#L220
 
 `RPMM, so Reads Per Million reads per Million base pairs` is literally only 
 
