@@ -27,16 +27,34 @@ The core Wochenende pipeline produces many output files:
 
 The core Wochenende pipeline is followed by optional normalization, integration and visualization steps (haybaler) as well as by three optional modules (raspir, growth rate and plots). 
 
-**1. Normalization:** Sequencing reads are normalized to the microbial length and million sequencing reads in the experiment.
+## 1. Normalization:
+
+Sequencing reads are normalized to the microbial length and million sequencing reads in the experiment.
 The `reporting` tool reports `chromosome length`, `GC` content of the sequence, `raw counts` of reads attributed to the species and various `normalized` read count parameters. `Normalizations` are for:
    - 1 - reads normalized to the idealized length of a bacterial chromosome (`normalization to 1 million reference base pairs`)
    - 2 - total reads in the sequencing library (`normalization to 1 million reads`)
    - 3 - the above two normalizations combined (`RPMM, so Reads Per Million reads per Million base pairs`)
    - 4 - (bacterial) `reads per human cell` (only works for metagenomes from human hosts. An estimate of absolute abundance.)
 
+### Normalization case 1 - chromosome length normalization
+
 As an example for normalization for `case 1` (chromosome length normalization), we expect more reads to be sampled from bacteria with larger genomes, and genome sizes can vary widely, from roughly `1 Mbp` to `12 Mbp` or more (average roughly 2.5 Mbp). So if there are 600 reads mapped to a genome of 6 Mbp (we need to divide by 6) in size, then `the normalized reads per 1 million base pairs will be 600 / 6 = 100`.
 
+### Normalization case 2 - library size normalization
+
 For `case 2` or library normalization, if we sequence more reads, than we expect to find more reads from each bacterium. Each of our samples will naturally have differing numbers of total reads due to sample or sequencer output variability. Therefore we normalize to a situation where we expect just 1m reads per sequencing library. If we have two samples, each with 1000 normalized reads of the bacterium E. coli, but library 1 has 4m reads sequenced and library 2 8m reads, then we need to correct for this. Normalized E. coli reads in `library 1 are thus 1000 * (1m / 4m) = 250`, whereas library 2 E. coli normalized reads are then `1000 * (1m / 8m) = 125`.   
+
+### Normalization case 3 - RPMM normalization which combines chromosome length and library size normalization
+
+`RPMM, so Reads Per Million reads per Million base pairs` is the combination of the above two normalizations, so for chromosome length and library size. It is important to note that `RPMM` is a `relative normalization`, whereas the fourth normalization option, `bacteria per human cell`, is an estimate of an `absolute normalization`.
+
+`RPMM, so Reads Per Million reads per Million base pairs` is literally only 
+
+### Normalization case 4 - Bacteria per human cell
+
+This normalization is best described at length in our preprint at https://www.biorxiv.org/content/10.1101/2022.03.18.484377v3.full in the section normalization or paper at https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-022-08985-9.
+
+
 
 **2. Integration:** Our integration module `Haybaler` compiles the various samples into comprehensive tables per normalization statistic. The `haybaler` output is ordered by read count: the organisms/chromosomes with the highest read count among all samples will be at the top of the haybaler output file. You can easily compute your own graphs or perform analyses using R, python, or your favourite graphing tool using the haybaler outputs, where all samples are present.
 
