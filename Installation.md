@@ -46,9 +46,11 @@ Edit the paths to Wochenende (where you downloaded it on your system) and option
 
 
 
-## 6 Get a reference sequence
+## 6 Get a reference sequence containing human and many bacterial sequences.
 
 Download a reference sequence from our preferred site: https://drive.google.com/drive/folders/1q1btJCxtU15XXqfA-iCyNwgKgQq0SrG4?usp=sharing  or create your own.
+
+If you work with clinical data, ie. where the main contaminant is human, that you should **NOT** remove the human from this sequence, since this will lead to false positive assignments of human reads to various bacteria. Reads are short, and the aligner will try to assign the human reads to bacteria (with mismatches) which can cause problems. If you work with other contaminants, eg mouse associated metagenomes, then you will need to remove the human and add the mouse genome to the supplied reference sequence (see the Wiki section on `Building a reference sequence`).
 
 a) If you want to use bwa mem as aligner (recommended for short reads), you'll need to create an index of that fasta reference sequence as usual, eg. where x is the name of the reference fasta.
 
