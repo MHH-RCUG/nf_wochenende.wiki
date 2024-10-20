@@ -1,16 +1,22 @@
 # Installation
 
 * We only recommend using Wochenende on Linux 64 bit (typical on servers). We have not tested on Macs due to lack of hardware, though to our knowledge most servers aren't running Mac OS.
-* We recommend using [Bioconda](https://bioconda.github.io/) for installation of the tools used by our pipeline.
+* Option 1 for installing dependencies: Use [Bioconda](https://bioconda.github.io/) for installation of the tools used by our pipeline.
+* Option 2 for installing dependencies: Pixi 
 * Expect to use at least 40-50 GB RAM per sample fastq being processed (mainly for bwa mem or minimap2 alignment)
 * We have used the tool on SLURM and LSF clusters using Ubuntu 18.04 and 20.04.
 
-## 1. First steps - install miniconda
+## 1 . Install miniconda OR pixi
+
+## 1a install **miniconda**
 
 If not already installed, install **miniconda** 64bit from [here](https://docs.conda.io/en/latest/miniconda.html)
 
+## 1b install **Pixi**
 
-## 2. Install Mamba (much faster replacement for conda)
+`curl -fsSL https://pixi.sh/install.sh | bash`
+
+## 2. Install Mamba (much faster replacement for conda)   (Not needed if you installed **Pixi**!)
 
 Installing Mamba should be as simple as `conda install mamba -n base -c conda-forge`
 
@@ -20,11 +26,14 @@ Either use git clone:
 
 `git clone https://github.com/MHH-RCUG/nf_wochenende.git`
 
+
 or download the zip
 
 `wget https://github.com/MHH-RCUG/nf_wochenende/archive/refs/heads/main.zip`
 
-## 4. Prepare your Wochenende conda environment
+## 4a - Conda only - Prepare your Wochenende conda environment
+
+First navigate to your nf_wochenende dir - `cd nf_wochenende`
 
 `conda activate base`
 
@@ -37,7 +46,18 @@ Test if a package can be found
 `conda activate wochenende`
 
 `samtools`
- 
+
+
+## 4a - Pixi only - Prepare your Wochenende Pixi environment
+
+First navigate to your nf_wochenende dir - `cd nf_wochenende`
+
+# Use this to start the pixi shell (activating the environment), and download all the programs on the first run only
+`pixi shell`
+
+#(type `exit` to exit the pixi shell)
+
+You'll need to run `pixi shell` every time so Wochenende can find it's dependencies.
 
 
 ## 5 Edit paths in nextflow.config
