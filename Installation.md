@@ -33,11 +33,12 @@ or download the zip
 
 ## 4a - Conda only - Prepare your Wochenende conda environment
 
-First navigate to your nf_wochenende dir - `cd nf_wochenende`
-
-`conda activate base`
-
-`mamba env create --file env.wochenende.minimal.yml`
+First navigate to your nf_wochenende dir - 
+```
+cd nf_wochenende
+conda activate base
+mamba env create --file env.wochenende.minimal.yml
+```
 
 Now most software should be installed. 
 
@@ -48,14 +49,17 @@ Test if a package can be found
 `samtools`
 
 
-## 4a - Pixi only - Prepare your Wochenende Pixi environment
+## 4b - Pixi only - Prepare your Wochenende Pixi environment
 
-First navigate to your nf_wochenende dir - `cd nf_wochenende`
+
+```
+# First navigate to your nf_wochenende dir - 
+cd nf_wochenende
 
 # Use this to start the pixi shell (activating the environment), and download all the programs on the first run only
-`pixi shell`
-
-`#(type `exit` to exit the pixi shell)`
+pixi shell
+#(type exit to exit the pixi shell)
+```
 
 You'll need to run `pixi shell` every time so Wochenende can find it's dependencies.
 
