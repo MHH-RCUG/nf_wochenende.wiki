@@ -55,7 +55,7 @@ First navigate to your nf_wochenende dir - `cd nf_wochenende`
 # Use this to start the pixi shell (activating the environment), and download all the programs on the first run only
 `pixi shell`
 
-#(type `exit` to exit the pixi shell)
+`#(type `exit` to exit the pixi shell)`
 
 You'll need to run `pixi shell` every time so Wochenende can find it's dependencies.
 
